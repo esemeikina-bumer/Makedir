@@ -1,45 +1,47 @@
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
+    // Создаем StringBuilder для сохранения лога
+    static final StringBuilder log = new StringBuilder();
 
     public static void main(String[] args) {
-        // Базовый путь к Games
-        String basePath = "C:\\Games";
+        
+        List<String>directories = new ArrayList<>(List.of(
+                "C:/Games",
+                "C:/Games/res",
+                "C:/Games/src",
+                "C:/Games/savegames",
+                "C:/Games/temp",
+                "C:/Games/test",
+                "C:/Games/main",
+                "C:/Games/drawable",
+                "C:/Games/vectors",
+                "C:/Games/icons"
 
-        // Создаем StringBuilder для сохранения лога
-        StringBuilder log = new StringBuilder();
+        )
+
+        );
+
 
         // 1. Создаем основные директории в папке Games
-        createDirectory(basePath + "\\src", log);
-        createDirectory(basePath + "\\res", log);
-        createDirectory(basePath + "\\savegames", log);
-        createDirectory(basePath + "\\temp", log);
-
-        // 2. В каталоге src создаем две директории: main, test
-        createDirectory(basePath + "\\src\\main", log);
-        createDirectory(basePath + "\\src\\test", log);
-
-        // 3. В каталог res создаем три директории: drawables, vectors, icons
-        createDirectory(basePath + "\\res\\drawables", log);
-        createDirectory(basePath + "\\res\\vectors", log);
-        createDirectory(basePath + "\\res\\icons", log);
-
-        // 4. В подкаталоге main создаем два файла: Main.java, Utils.java
-        createFile(basePath + "\\src\\main\\Main.java", log);
-        createFile(basePath + "\\src\\main\\Utils.java", log);
+        for (String directory: directories){
+            createDirectory(directory,log);
+        }
 
         // 5. В директории temp создаем файл temp.txt
-        createFile(basePath + "\\temp\\temp.txt", log);
+        createFile("C:\\Games\\temp\\temp.txt", log);
 
         // 6. Записываем лог в файл temp.txt
-        writeLogToFile(basePath + "\\temp\\temp.txt", log);
+        writeLogToFile("C:\\Games\\temp\\temp.txt", log);
 
         System.out.println(log.toString());
     }
 
-   
+
     private static void createDirectory(String path, StringBuilder log) {
         File dir = new File(path);
         log.append("Создание директории ").append(dir.getPath()).append(": ");
@@ -50,7 +52,7 @@ public class Main {
         }
     }
 
-   
+
     private static void createFile(String path, StringBuilder log) {
         File file = new File(path);
         log.append("Создание файла ").append(file.getPath()).append(": ");
