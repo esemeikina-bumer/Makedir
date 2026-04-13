@@ -9,33 +9,41 @@ public class Main {
     static final StringBuilder log = new StringBuilder();
 
     public static void main(String[] args) {
-        
+
         List<String>directories = new ArrayList<>(List.of(
                 "C:/Games",
+        //В папке Games создайте несколько директорий: src, res, savegames, temp
                 "C:/Games/res",
                 "C:/Games/src",
                 "C:/Games/savegames",
                 "C:/Games/temp",
-                "C:/Games/test",
-                "C:/Games/main",
-                "C:/Games/drawable",
-                "C:/Games/vectors",
-                "C:/Games/icons"
+//В каталоге src создайте две директории: main, test.
+                "C:/Games/src/test",
+                "C:/Games/src/main",
+  //В каталог res создайте три директории: drawables, vectors, icons.
+
+                "C:/Games/res/drawable",
+                "C:/Games/res/vectors",
+                "C:/Games/res/icons"
 
         )
 
         );
 
 
-        // 1. Создаем основные директории в папке Games
+        // Создаем основные директории в папке Games
         for (String directory: directories){
             createDirectory(directory,log);
         }
 
-        // 5. В директории temp создаем файл temp.txt
+        //  В директории temp создаем файл temp.txt
         createFile("C:\\Games\\temp\\temp.txt", log);
 
-        // 6. Записываем лог в файл temp.txt
+        //В подкаталоге main создайте два файла: Main.java, Utils.java.
+        createFile("C:\\Games\\src\\main\\Main.java", log);
+        createFile("C:\\Games\\src\\main\\Utils.java", log);
+
+        //  Записываем лог в файл temp.txt
         writeLogToFile("C:\\Games\\temp\\temp.txt", log);
 
         System.out.println(log.toString());
@@ -78,3 +86,4 @@ public class Main {
         }
     }
 }
+
